@@ -1,0 +1,209 @@
+:root {
+  --fondo: #2b1646;
+  --panel: #3a2060;
+  --texto: #fff6e8;
+  --suave: #c9b8e8;
+  --radio: 22px;
+  --fuente-titulo: "Bowlby One", "Arial Black", Impact, sans-serif;
+  --fuente: "Rubik", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  /* evita zoom por doble toque y selección de texto al tocar rápido */
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+header {
+  padding: 28px 20px 8px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(2rem, 9vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+
+header p {
+  margin: 8px 0 0;
+  color: var(--suave);
+  font-size: 1rem;
+}
+
+/* ---------- Tablero ---------- */
+
+.tablero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 18px 16px 24px;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  align-content: start;
+}
+
+@media (min-width: 560px) {
+  .tablero { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 820px) {
+  .tablero { grid-template-columns: repeat(4, 1fr); max-width: 980px; }
+}
+
+.tecla {
+  --color: #ff6b57;
+  --texto: #fff;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--color);
+  color: var(--texto);
+  font-family: var(--fuente);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  cursor: pointer;
+  /* borde inferior grueso: se "hunde" al tocar */
+  box-shadow: 0 7px 0 rgb(0 0 0 / 0.32);
+  transform: translateY(0);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.15s ease;
+}
+
+.tecla:active,
+.tecla.sonando {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.32);
+}
+
+.tecla.sonando {
+  filter: brightness(1.12) saturate(1.1);
+}
+
+.tecla:focus-visible,
+.detener:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 3px;
+}
+
+.emoji {
+  font-size: clamp(2.4rem, 12vw, 3.4rem);
+  line-height: 1;
+}
+
+.nombre {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.tecla.roto {
+  background: var(--panel);
+  color: var(--suave);
+  box-shadow: 0 7px 0 rgb(0 0 0 / 0.32);
+  outline: 2px dashed var(--suave);
+  outline-offset: -8px;
+}
+
+.vacio {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--suave);
+}
+
+/* ---------- Pie ---------- */
+
+footer {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--fondo) 70%, transparent);
+  text-align: center;
+}
+
+.detener {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 2px solid var(--suave);
+  background: transparent;
+  color: var(--texto);
+  font-family: var(--fuente);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 12px 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.detener:active:not(:disabled) {
+  background: var(--panel);
+}
+
+.detener:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- Aviso de error ---------- */
+
+.aviso {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  margin: 0 auto;
+  max-width: 420px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--texto);
+  color: var(--fondo);
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.aviso.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tecla, .detener, .aviso { transition: none; }
+}

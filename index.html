@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b1646">
+  <title>Soundboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="titulo">Soundboard</h1>
+    <p id="subtitulo"></p>
+  </header>
+
+  <main id="tablero" class="tablero"></main>
+
+  <footer>
+    <button id="detener" class="detener" type="button" disabled>Detener todo</button>
+  </footer>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <script src="sonidos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

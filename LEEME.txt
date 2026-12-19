@@ -1,0 +1,23 @@
+SOUNDBOARD - Cómo usarlo
+
+ARCHIVOS
+- index.html   Estructura de la página (no hace falta tocarlo).
+- style.css    Colores y diseño (opcional).
+- sonidos.js   AQUÍ agregas tus botones y audios. Es el único que necesitas editar.
+- app.js       Lógica (no hace falta tocarlo).
+- sounds/      Carpeta donde guardas los audios .mp3.
+
+AGREGAR UN SONIDO
+1. Guarda el audio en la carpeta sounds/ (ej. risa.mp3, sin espacios ni acentos).
+2. Abre sonidos.js y copia una línea de ejemplo debajo del comentario.
+3. Cambia nombre, emoji, archivo y color.
+
+PROBARLO EN TU COMPUTADORA
+Abre index.html en el navegador. Si algún sonido no carga, prueba con un
+servidor local (en la carpeta: python3 -m http.server) y abre localhost:8000.
+
+PUBLICARLO
+Sube TODO el contenido de la carpeta (incluida sounds/) a un repositorio de
+GitHub y activa Settings > Pages > Deploy from a branch > main / (root).
+
+Los 3 audios "ejemplo" son solo tonos de prueba: bórralos cuando pongas los tuyos.
